@@ -9,6 +9,6 @@ test "$(git branch --show-current)" = master
 test -z "$(git status --porcelain)"
 make clean all
 release=$(ssh "$host" "mkdir -p $root/releases && mktemp -d $root/releases/$revision.XXXXXX")
-COPYFILE_DISABLE=1 tar -C build/site -czf - . | ssh "$host" "tar -xzf - -C '$release' && chmod -R a+rX '$release'"
+COPYFILE_DISABLE=1 tar --format=ustar --no-xattrs -C build/site -czf - . | ssh "$host" "tar -xzf - -C '$release' && chmod -R a+rX '$release'"
 ssh "$host" "ln -s '$release' '$release.link' && mv -Tf '$release.link' '$root/current'"
 echo "Published $revision"
