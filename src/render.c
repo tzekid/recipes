@@ -78,12 +78,16 @@ static void stats(FILE *out, Meal meal, bool whole) {
          "<div><dt>Fat</dt><dd>%d<span>g</span></dd></div></dl>",
          rounded(m.kcal), rounded(m.protein), rounded(m.carbs), rounded(m.fat));
 }
-static void photo(FILE *out, Dish d, bool small) {
-    const Recipe *r = &recipes[d];
+static void photo(FILE *out, Page page, bool thumbnail) {
+    const Recipe *r = &recipes[page.meal.dish];
+    // Match the visible crop, including its height when object-fit covers a tall card.
+    Text sizes = "(max-width: 700px) 30vw, (max-width: 1000px) 25vw, 360px";
+    if (page.style == Night) sizes = "(max-width: 700px) min(318px, calc(60vw - 19px)), 510px";
+    if (page.style == Dial) sizes = "(max-width: 700px) min(159px, 32vw), 162px";
+    if (page.style == Plate) sizes = "(max-width: 700px) 31vw, (max-width: 1000px) 24vw, 285px";
+    if (thumbnail) sizes = "(max-width: 700px) 107px, 145px";
     emit("<img src='/img/%s-440.webp' srcset='/img/%s-440.webp 440w, /img/%s.webp 960w' "
-         "sizes='%s' width=440 height=440 alt=''>", r->photo, r->photo, r->photo,
-         small ? "(max-width: 700px) 118px, (max-width: 1000px) 225px, 360px" :
-                 "(max-width: 700px) 94vw, (max-width: 1000px) 42vw, 460px");
+         "sizes='%s' width=440 height=440 alt=''>", r->photo, r->photo, r->photo, sizes);
 }
 static void duration(FILE *out, Meal m) {
     int extra = scramble(m.dish) && m.amount >= 8 ? 2 : 0;
@@ -102,7 +106,7 @@ static void menu(FILE *out, Page p) {
         Dish d = choice.meal.dish;
         link_to(out, choice, "dish");
         html("><div class=picture>");
-        photo(out,d,p.style == Plate || p.style == Dial || p.style == Hotline);
+        photo(out,choice,false);
         html("</div><div class=caption><div class=title>");
         emit("<h2>%s</h2>", recipes[d].name);
         duration(out,choice.meal);
@@ -197,7 +201,7 @@ static void recipe(FILE *out, Page p) {
     emit("<span class=wordmark>%s</span>", styles[p.style].name);
     html("<a class=jump href='#method'>Steps</a></header><div class=split><div class=prep>"
          "<div class=overview><div class=picture>");
-    photo(out,d,true);
+    photo(out,p,true);
     html("</div><div class=title>");
     emit("<h1>%s</h1>",recipes[d].name);
     duration(out,p.meal);
