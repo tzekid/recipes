@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8ee">
+  <title>Behind the menu · Recipes</title>
+  <link rel="icon" href="/pan.svg">
+  <link rel="preload" href="/fonts/bricolagegrotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kitchen.css">
+  <link rel="stylesheet" href="/guide/guide.css">
+  <script defer src="/cook.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/pan.svg" alt="" width="34" height="34">Recipes</a>
+    <a href="/compare/">Compare designs</a>
+  </header>
+  <main>
+    <div class="cover">
+      <div>
+        <h1>Behind <br>the menu</h1>
+        <p>Pick something to eat. Check what’s in the kitchen. Cook it the way you like it.</p>
+        <a href="/compare/" class="cta">Try all five designs</a>
+      </div>
+      <a class="plates" href="/" aria-label="Open the dinner menu">
+        <img src="/img/pork-440.webp" width="440" height="440" alt="">
+        <img src="/img/rice-440.webp" width="440" height="440" alt="">
+        <img src="/img/beans-440.webp" width="440" height="440" alt="">
+      </a>
+    </div>
+    <nav aria-label="Contents">
+      <a href="#cooking">Cooking</a><a href="#designs">Designs</a><a href="#build">Architecture</a><a href="#nutrition">Nutrition</a><a href="#testing">Checks</a>
+    </nav>
+    <section id="cooking">
+      <h2>One tap to the recipe</h2>
+      <div>
+        <p>There are three dinners. Looking at all three is faster than typing a search. Each picture, name, time and set of numbers belongs to one big link. Tap anywhere on it.</p>
+        <p>A cook checking the fridge wants the quantities first. A cook with a hot pan wants the next move. The <b>Steps</b> link skips the list. <b>Cook mode</b> enlarges one instruction and moves the controls down within thumb reach. On an iPad the full recipe puts ingredients beside the method.</p>
+        <ul class="examples">
+          <li><a href="/pork.html#method">Season all four steaks</a>Heat the oil first. As you lift each steak off the stack, two bare sides appear. The instructions tell you exactly when to salt and pepper both. The last flip gives the first side its crisp edges.</li>
+          <li><a href="/scramble-10-whole.html">Go from five eggs to ten</a>The rice stays at 250 g and so does the feta. Choose eggs and feta alone and the water and rice step disappears. The photo changes too.</li>
+          <li><a href="/beans-both-500.html#method">Run both pans</a>Start the beans, then brown the sausages while the beans warm. Each timer keeps its own name and deadline. Clear one before starting a third.</li>
+        </ul>
+        <h3>What a timer can promise</h3>
+        <p>The steak timers start at 5½, 5½ and 2½ minutes, midway through each preferred range. Add 30 seconds if the edge needs it. The other recipes use approximate check times. Pan size, heat and thickness change the pace.</p>
+        <p>A crust tells you about texture. For safety, <a href="https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/">Germany’s BfR recommends</a> heating food throughout to at least 70 °C for two minutes. Start the final hold timer only once the centres reach that temperature. Use a fresh plate for the cooked meat.</p>
+        <p>While cooking, the page asks to <a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API">keep the screen awake</a>. A phone can refuse. A deadline still gives the right remaining time when you return, but a locked or muted phone can miss a chime. After a reload, tap <b>Enable chime</b>. Use the phone’s timer if you plan to leave the page.</p>
+        <details><summary>What stayed out of this version?</summary>
+          <p>Accounts, ratings and a shopping-list service would add setup to three dinners. The ingredient checkboxes work in the tab. A shared shopping list could earn its place if two people shop separately. Search can wait until scanning the menu gets slow.</p>
+          <p>There’s no automatic serving calculator. Half a five-egg pan is a portion you can serve. Cracking two and a half eggs is a different instruction. The choice at the top changes the nutrition display only.</p>
+        </details>
+      </div>
+    </section>
+    <section id="designs">
+      <h2>Five ways to choose</h2>
+      <div>
+        <p>Try the same job in each design. Find the quickest dinner, switch to a 500 g tin and put Mexican tuna on top. Tap A through E. The dish, ingredients and nutrition portion should stay put. The expand icon opens a clean version to bookmark.</p>
+        <div class="designs">
+          <a href="/compare/"><b>A</b><span><strong>Blue Plate</strong>Round plates, a blue café menu and yellow time stamps. The starting design on the home page.</span></a>
+          <a href="/compare/night/"><b>B</b><span><strong>Night Service</strong>Low light, a close crop of the food and a pale prep ticket. The timers stand out in gold.</span></a>
+          <a href="/compare/fridge/"><b>C</b><span><strong>On the fridge</strong>Prints held up by magnets. Handwriting carries the short notes, with the measurements in clear type.</span></a>
+          <a href="/compare/dial/"><b>D</b><span><strong>Dial</strong>Aligned nutrition columns, tactile switches and an orange countdown ring.</span></a>
+          <a href="/compare/hotline/"><b>E</b><span><strong>Hotline</strong>Deli tickets and bold type on red. The page turns dark when you enter cook mode.</span></a>
+        </div>
+        <p>Two independent sets of ten studies went through a cross-review. The first fridge study spent almost a whole phone screen on a single print. Moving the notes beside each photo kept the handwriting and brought the other choices back into view. The best idea from the one-thumb study went into all five cooking views.</p>
+        <details>
+          <summary>See the twenty studies and review scores</summary>
+          <p>These are the other reviewer’s marks for each early idea, out of ten. They reflect judgments about appetite, reading speed, cooking with one hand and legibility at different widths. The final five combine ideas from both sets. Treat these scores as design notes until someone cooks with the site.</p>
+          <table class="scores">
+            <thead><tr><th>First set</th><th>Score</th><th>Second set</th><th>Score</th></tr></thead>
+            <tbody>
+              <tr><td>Blue Plate</td><td>8.9</td><td>Heißpfanne</td><td>8.3</td></tr>
+              <tr><td>Room Service</td><td>7.6</td><td>Pass</td><td>9.2</td></tr>
+              <tr><td>Hotline</td><td>8.7</td><td>Notebook for You</td><td>9.2</td></tr>
+              <tr><td>On the fridge</td><td>7.4</td><td>Dial &amp; Flame</td><td>9.4</td></tr>
+              <tr><td>Sunday Paper</td><td>8.3</td><td>Pan First</td><td>7.7</td></tr>
+              <tr><td>Countertop</td><td>9.1</td><td>Macro Matrix</td><td>8.0</td></tr>
+              <tr><td>Midnight Snack</td><td>8.8</td><td>Market &amp; Pantry</td><td>8.6</td></tr>
+              <tr><td>Bento Wrap</td><td>6.9</td><td>One-Thumb Stove Deck</td><td>9.0</td></tr>
+              <tr><td>Cookbook Club</td><td>8.1</td><td>Parallel Timeline</td><td>8.4</td></tr>
+              <tr><td>Mise en place</td><td>6.5</td><td>Cast-Iron Monograph</td><td>8.9</td></tr>
+            </tbody>
+          </table>
+          <p>Large hero photos and a swipe gallery made it harder to compare dinner options. Split sliders assumed too much about who eats what. The two-pan timeline worked better as the word “Meanwhile” beside a second timer.</p>
+        </details>
+      </div>
+    </section>
+    <section id="build">
+      <h2>What runs where</h2>
+      <div>
+        <p>The same five eggs have the same nutrition at every visit. Calculate that once, then let the web server send a complete recipe. The phone never has to replace a guessed portion with the real one.</p>
+        <ol class="pipeline">
+          <li><b>Recipe data</b><span>Grams, steps and food labels</span></li>
+          <li><b>Safe C</b><span>Calculate and write HTML</span></li>
+          <li><b>Caddy</b><span>Serve files over HTTPS</span></li>
+          <li><b>Browser</b><span>Read, check off and time</span></li>
+        </ol>
+        <h3>Why generate the pages?</h3>
+        <p>The menu has 57 recipes once you count variations. There’s one pork recipe, 41 ways to make the scramble family and 15 chili or bean combinations. Add the menu, two nutrition views, five designs and a version with or without the switcher. That makes 1,160 small pages from one set of instructions.</p>
+        <p>A live C server would make sense for unpredictable inputs. Here every choice fits in a link. Precomputing them keeps the first response complete, even with scripts turned off. This follows the <a href="https://github.com/tzekid/typer">Typer</a> and <a href="https://github.com/tzekid/analytico">Analytico</a> pattern of sending readable HTML while using the main site’s static hosting model.</p>
+        <details><summary>Why C, and where would C++ help?</summary>
+          <p><a href="https://github.com/safe-c-project/safe-c">Safe C</a> 0.5.14 compiles the generator. The checker tracks the owner of the file being written and the lifetime of the recipe strings. The source has no unchecked blocks. The toolchain is in alpha and can still insert bounds checks at run time.</p>
+          <p>One output file opens, gets written and closes. C++ resource guards could simplify cleanup if a component ever had to unwind several resources on error. Here they would add a second language for one close operation.</p>
+          <p>There’s no database, application daemon or third-party HTTP parser. The fonts and images live beside the site. Publishing builds a release from <code>master</code> and changes the directory Caddy serves. The previous directory stays available for rollback.</p>
+        </details>
+        <details><summary>What needs JavaScript?</summary>
+          <p>Cook mode, the chime, the countdowns and the request to stay awake. A little <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage">per-tab storage</a> remembers deadlines and checked ingredients as you open other recipes. Ordinary links handle food choices, portion sizes and designs. No account or analytics script is involved.</p>
+        </details>
+      </div>
+    </section>
+    <section id="nutrition">
+      <h2>How much is a serving?</h2>
+      <div>
+        <p><b>Half pan</b> means half the cooked food, or two of the four steaks. <b>Whole pan</b> shows everything you cooked. Both views keep the same shopping list. For eggs alone you can also check an <a href="/eggs-8-whole.html">eight-egg plate</a> and a <a href="/eggs-2-whole.html">two-egg plate</a> separately.</p>
+        <p>Each estimate multiplies the label’s value per 100 g by the edible weight in grams, then divides by 100. Add the ingredients, divide by the portion count and round at the end. Calories come directly from the labels. Values on your packs can differ.</p>
+        <div class="sum">
+          <h3>Feta scramble with five eggs</h3>
+          <div><span>250 g cooked rice</span><b>335 kcal</b></div>
+          <div><span>5 eggs, 50 g each</span><b>382.5 kcal</b></div>
+          <div><span>250 g feta</span><b>690 kcal</b></div>
+          <div><span>10 g olive oil</span><b>90 kcal</b></div>
+          <div><a href="/scramble-5.html">Half the pan</a><b>≈ 749 kcal</b></div>
+        </div>
+        <h3>Where the estimates can change</h3>
+        <p><b>Pork.</b> The 700 g is treated as edible, raw pork neck. If the pack says <i>Nackenkotelett</i> and includes bones, the estimate will run high. Fat left in the pan can also change the result.</p>
+        <p><b>Rice and eggs.</b> The 250 g is cooked rice. Eggs count as 50 g each without shells. The cheese is modelled on Greek feta. If it’s actually a 250 g block of <a href="https://www.rewe.de/shop/p/ja-hirtenkaese-250g/2886776">Hirtenkäse</a>, use that label instead. All the oil counts, even if some stays in the pan.</p>
+        <p><b>Chili or beans.</b> The menu uses an 800 g chili tin, two fried eggs and 5 g of oil. You can choose 500 or 750 g. Kidney beans use 500 g drained. Sausages mean two precooked 100 g bratwursts.</p>
+        <p><b>The tuna tin.</b> Saupiquet Mexicana is a plausible match. <a href="https://www.rewe.de/shop/p/rewe-beste-wahl-thunfisch-salat-mexican-160g/7135231">REWE Beste Wahl Mexican</a> also comes in 160 g. The first is used here. Check the tin before treating the estimate as yours.</p>
+        <details open>
+          <summary>Source labels per 100 g</summary>
+          <table class="labels">
+            <thead><tr><th>Food</th><th>kcal</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr></thead>
+            <tbody>
+<!-- labels -->
+            </tbody>
+          </table>
+          <p>Protein, carbs and fat are in grams. Salt, pepper and water add no meaningful energy here. Product links are for the reference labels, even if the shop sells a different pack size.</p>
+        </details>
+      </div>
+    </section>
+    <section id="testing">
+      <h2>What to try at the stove</h2>
+      <div>
+        <p>The real test is a meal. Pick a recipe on a phone, glance at a step from the counter, then try to pause the timer with one hand. Notice where you have to stop and think.</p>
+        <p>Browser checks cover phone and tablet sizes, portions, recipe changes, the switcher, timers and reading with scripts off. They can’t establish that a real iPhone will stay awake, that you’ll hear the chime over a frying pan or that the timing suits your hob.</p>
+        <p>All thirteen dish images are generated illustrations of the finished combinations. They show the ingredients you picked. They don’t establish portion size or safe doneness. Replace them with kitchen photos as you cook each version.</p>
+        <a class="cta" href="/compare/">Compare the five menus</a>
+      </div>
+    </section>
+  </main>
+  <footer><a href="/">Dinner menu</a><a href="https://github.com/tzekid/recipes">Source on GitHub</a></footer>
+  <div id="dock" hidden><div id="clocks"></div><div id="notice"></div></div>
+  <div id="updates" class="sr" role="status"></div>
+</body>
+</html>

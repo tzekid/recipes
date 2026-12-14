@@ -1,0 +1,74 @@
+@font-face { font-family:Plate; src:url(/fonts/shrikhand.woff2); font-display:block }
+body {
+  --ink:#102f75; --paper:#fffcf2; --accent:#133fa6; --on:white; --wash:#e4e9f4;
+  --display:400 1rem Plate,Georgia,serif; --tracking:-.034em; --lemon:#ffda50; --blue:#1748ba;
+  background-image:linear-gradient(90deg, #1d53a707,transparent 30%,transparent 70%,#1d53a707)
+}
+.menu::before {
+  content:""; display:block; height:37px; width:100vw; margin-left:calc(50% - 50vw);
+  background:conic-gradient(#2c57b9 25%,#8cace5 0 50%,#fffdf5 0 75%,#8cace5 0) 0 0/36px 36px;
+  mask:radial-gradient(18px at 50% 18px,#000 96%,transparent) 0 0/36px 100%,linear-gradient(#000 52%,transparent 52%)
+}
+.menu { max-width:1160px }
+.mast { flex-direction:column; padding:clamp(22px,3vw,34px) 0 22px; gap:15px }
+.mast h1 { font-size:clamp(3.9rem,8vw,7.2rem); color:var(--blue); text-shadow:0 .038em var(--lemon); display:flex; align-items:center; gap:.3em }
+.mast h1::before,.mast h1::after {
+  content:""; width:.65em; height:.5em; background:center/contain no-repeat url(/flourish.svg)
+}
+.mast h1::after { transform:scaleX(-1) }
+.choices { padding:clamp(28px,3.8vw,52px) 0 32px; border-block:4px double var(--blue); gap:0 }
+.dish { padding-inline:clamp(18px,2.4vw,36px); align-items:center; gap:22px }
+.dish+.dish { border-left:1px solid #163b9466 }
+.dish .picture { width:92%; max-width:285px }
+.picture img,.overview .picture img { border-radius:50%; transform:scale(1.025); clip-path:circle(46.75%); object-position:center }
+.picture {
+  background:white; border-radius:50%; box-shadow:0 10px 12px -6px #37200245,0 1px 3px #20160842,inset 0 0 0 2px #e2ddcd;
+}
+.picture::after { content:""; position:absolute; inset:3%; border:2px solid #12378c; border-radius:50% }
+.dish .title { justify-content:center }
+.caption { width:100%; text-align:center }
+.caption p { max-width:29ch; margin-inline:auto; align-self:center; color:#264477 }
+.dish .duration {
+  position:absolute; bottom:calc(100% + 33px); right:4%; background:var(--lemon); padding:7px 12px;
+  transform:rotate(-6deg); border:2px solid var(--ink); border-radius:50px
+}
+.stats { padding-top:13px; border-top:1px dashed #153a9960 }
+.nutrition .stats { border-top:0; padding-top:0 }
+.go { display:none }
+.recipe .wordmark { color:var(--blue) }
+.ingredients h2,.method-head h2 { font:var(--display); font-size:1.55rem; letter-spacing:-.02em }
+#method li::before { background:var(--lemon); font:var(--display); line-height:1 }
+#method h3 { color:var(--ink) }
+@media (min-width:701px) and (max-width:1000px) {
+  .mast .portion { flex-direction:row; gap:14px }
+  .dish { padding-inline:14px }
+  .title h2 { font-size:clamp(1.4rem,3vw,1.9rem) }
+  .dish .duration { right:0; padding:5px 10px }
+}
+@media (max-width:700px) {
+  .menu::before { height:25px; background-size:24px 24px; mask:radial-gradient(12px at 50% 12px,#000 96%,transparent) 0 0/24px 100%,linear-gradient(#000 52%,transparent 52%) }
+  .mast { gap:12px; padding:21px 0 15px }
+  .mast h1 { font-size:clamp(2.6rem,11.8vw,3.94rem); gap:.2em }
+  .choices { border-width:3px; padding:0 }
+  .dish { flex-direction:row-reverse; gap:15px; padding:21px 0 }
+  .dish+.dish { border-left:0; border-top:1px solid #19419455 }
+  .dish .title { justify-content:start }
+  .title h2 { font-size:clamp(1.5rem,6.65vw,2rem) }
+  .dish .caption { position:static; text-align:left }
+  .caption p { margin:6px 0 11px; max-width:100%; font-size:.915rem }
+  .dish .picture { width:34%; align-self:center; margin-bottom:11px }
+  .dish .duration { right:7%; bottom:13px; padding:5px 9px; font-size:.8rem; border-width:1.5px; box-shadow:0 2px var(--ink) }
+  .dish .stats { border:0; padding-top:0; margin:0 }
+}
+@media (max-width:360px) {
+  .dish { gap:12px; padding:18px 0 }
+  .dish .picture { width:30% }
+  .dish .duration { right:1.5%; bottom:16px }
+  .caption p { font-size:.88rem }
+}
+.recipe .bar { border-bottom:3px double var(--blue) }
+.ingredients { padding-block:14px 0; border-top:7px solid; border-image:repeating-linear-gradient(90deg,#2c57b9 0 9px,#abc3ec 9px 18px) 7 }
+.cooking #method .method-head { border-bottom:3px double var(--blue) }
+@media (min-width:940px) and (max-height:850px) {
+  .ingredients { padding-top:7px }
+}
