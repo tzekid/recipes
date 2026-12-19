@@ -1,7 +1,8 @@
 recipes.plosca.ru {
 	encode zstd gzip
 	root * /etc/caddy/conf.d/recipes-site/current
-	header /*.webmanifest Content-Type application/manifest+json
+	@manifest path *.webmanifest
+	header @manifest >Content-Type application/manifest+json
 	header {
 		Content-Security-Policy "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'"
 		Referrer-Policy "strict-origin-when-cross-origin"
