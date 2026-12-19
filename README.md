@@ -1,4 +1,4 @@
-# Recipes
+# Buttercup
 
 [Choose dinner](https://recipes.plosca.ru/) · [Compare five designs](https://recipes.plosca.ru/compare/) · [Read the decisions](https://recipes.plosca.ru/guide/)
 
@@ -6,7 +6,7 @@ Four favourite meals, written for a phone beside the stove. Pick a meal, change 
 
 The half-pan and whole-pan buttons change the nutrition estimate. The quantities always make a whole pan. Each combination has a direct URL, including [menemen with five eggs](https://recipes.plosca.ru/menemen-5.html) and the chili with Mexican tuna.
 
-The home page opens For Two (D). The comparison starts on Buttercup (A). Use A through E on a menu or recipe to switch designs. Tap Designs to collapse the controls. On iPhone or iPad, open a favourite menu in Safari, use Share → Add to Home Screen, leave Open as Web App on and tap Add. Each design has its own icon and launch menu. Opening new pages requires a connection.
+Buttercup is the default for the menu and all four recipes. The Designs link below each page opens the five-way comparison with the same ingredients and portion selected. Use A through E to switch and the link below the food to return to a single design. On iPhone or iPad, open a favourite menu in Safari, use Share → Add to Home Screen, leave Open as Web App on and tap Add. Each design has its own icon and launch menu. Opening new pages requires a connection.
 
 ## Build locally
 

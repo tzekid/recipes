@@ -63,7 +63,7 @@ a:active,button:active { opacity:.78 }
   body:has(.compare) main { max-width:min(var(--frame,1180px),100% - 212px) }
 }
 @media (max-width:1219px), (max-height:469px) {
-  .home footer { padding-bottom:85px; margin-top:clamp(22px,6svh,55px) }
+  .home:has(.compare) footer { padding-bottom:85px; margin-top:clamp(22px,6svh,55px) }
   /* Leave the recipe checklist, step links and timer controls clear. */
   .detail .compare,.home:has(#dock:not([hidden])) .compare {
     position:sticky; top:calc(6px + env(safe-area-inset-top)); bottom:auto; margin:8px auto 0
@@ -379,11 +379,14 @@ body.cooking { background-image:none }
 }
 /* Safari presents the system installation action in its Share sheet. */
 .save-app { display:none }
-footer .guide-link { display:none }
 @media (display-mode:browser) and (max-width:1100px), (display-mode:browser) and (any-pointer:coarse) {
   .home .compare .guide { display:none }
   .save-app { display:block; min-width:44px; min-height:44px; font-size:13px; padding-inline:5px; color:var(--accent); font-weight:700 }
-  .home footer .guide-link { display:inline-flex }
+  footer .save-app {
+    min-width:76px; padding:0 15px; font-size:.91rem; border-radius:var(--pill,100px);
+    background:var(--accent); color:var(--on)
+  }
+  footer { gap:4px 16px; align-items:center }
   @media (max-width:374px) {
     .home .compare details[open] { padding-left:48px }
     .home .compare summary { font-size:11px; padding:0 }

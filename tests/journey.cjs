@@ -85,6 +85,11 @@ async function timers(browser) {
   const p = await open(browser,390,844,true,true);
   await p.goto(base+'/');
   await p.locator('.dish').first().click();
+  assert.equal(p.url(),base+'/buttercup/pork.html');
+  assert.equal(await p.locator('.compare').count(),0);
+  await click(p,'Designs');
+  assert.equal(p.url(),base+'/compare/buttercup/pork.html');
+  await click(p,'Use Buttercup');
   await click(p,'Steps');
   await click(p,'Cook mode');
   await click(p,'Next step');
@@ -139,17 +144,21 @@ async function timers(browser) {
 async function homeScreen(browser) {
   const p = await open(browser, 393, 852, true, true);
   await p.goto(base + '/');
-  assert.equal(await p.locator('h1').innerText(),'For Two');
+  assert.equal(await p.locator('h1').innerText(),'Buttercup');
+  assert.equal(await p.locator('.compare').count(),0);
+  assert.equal(await p.locator('link[rel=manifest]').getAttribute('href'),'/buttercup/app.webmanifest');
+  assert.equal(await p.locator('link[rel=apple-touch-icon]').getAttribute('href'),'/icons/buttercup-180.png');
   await click(p, 'Install');
   assert.match(await p.locator('#install:visible').innerText(), /Open as Web App/);
-  assert.match(await p.locator('#install h2').innerText(),/For Two/);
+  assert.match(await p.locator('#install h2').innerText(),/Buttercup/);
   await p.locator('#install img').evaluate(image => image.decode());
   await click(p, 'Got it');
   assert.equal(await p.locator('#install').isVisible(), false);
+  await click(p, 'Designs');
   for (const [i, style] of styles.entries()) {
     await p.locator('.style-link').nth(i).click();
     await p.waitForLoadState('domcontentloaded');
-    assert.equal(p.url(), base + '/' + style);
+    assert.equal(p.url(), base + '/compare/' + style);
     await layout(p);
     const name = await p.locator('h1').innerText();
     const manifestPath = await p.locator('link[rel=manifest]').getAttribute('href');
@@ -174,6 +183,8 @@ async function homeScreen(browser) {
   assert.deepEqual(await stats(p),['614','36g','18g','43g']);
   await click(p,'Use 10 eggs');
   await p.locator('.style-link').nth(3).click();
+  assert.equal(p.url(),base+'/compare/dial/menemen-10-whole.html');
+  await click(p,'Use For Two');
   assert.equal(p.url(),base+'/dial/menemen-10-whole.html');
   assert.deepEqual(await stats(p),['996','69g','20g','71g']);
   assert.match(await p.locator('.ingredients').innerText(),/400 g/);

@@ -31,6 +31,11 @@ static void link_to(FILE *out, Page page, const char *css) {
     path(out, page);
     html("\"");
 }
+static void install_button(FILE *out, Page page) {
+    if (page.meal.dish == Menu) {
+        html("<button type=button class=save-app popovertarget=install aria-haspopup=dialog>Install</button>");
+    }
+}
 static void compare_bar(FILE *out, Page page) {
     html("<nav class=compare aria-label='Compare designs'><details open>"
          "<summary>Designs<svg viewBox='0 0 16 16' aria-hidden=true><path d='m4 6 4 4 4-4'/></svg></summary><div>");
@@ -42,9 +47,7 @@ static void compare_bar(FILE *out, Page page) {
              styles[s].name, s == page.style ? " aria-current=page" : "", 'A'+(int)s, styles[s].name);
     }
     html("<a href='/guide/' class=guide>Guide</a>");
-    if (page.meal.dish == Menu) {
-        html("<button type=button class=save-app popovertarget=install aria-haspopup=dialog>Install</button>");
-    }
+    install_button(out,page);
     html("</div></details></nav>");
 }
 static void start(FILE *out, Page p) {
@@ -60,7 +63,7 @@ static void start(FILE *out, Page p) {
          "<meta name=apple-mobile-web-app-title content='%s'>",s->dir,s->css,s->css,s->name);
     emit("<link rel=stylesheet href=/kitchen.css><link rel=stylesheet href=/%s.css>"
          "<script src=/cook.js defer></script></head><body class='%s %s'>",s->css,s->css,p.meal.dish == Menu ? "home" : "detail");
-    compare_bar(out, p);
+    if (p.compare) compare_bar(out, p);
 }
 static void portion(FILE *out, Page p) {
     html("<div class=portion><span>");
@@ -238,8 +241,14 @@ static void footer(FILE *out, Page page) {
              "<li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>"
              "</ol><button type=button popovertarget=install popovertargetaction=hide>Got it</button></div>");
     }
-    html("<footer><a href='/guide/#nutrition'>How we estimate nutrition</a>"
-         "<a href='/guide/' class=guide-link>Guide</a>");
+    html("<footer>");
+    if (!page.compare) install_button(out,page);
+    html("<a href='/guide/#nutrition'>Nutrition estimates</a>");
+    Page other = page;
+    other.compare = !page.compare;
+    link_to(out,other,"designs");
+    if (page.compare) emit(">Use %s</a>", styles[page.style].name);
+    else html(">Designs</a>");
     html("</footer><div id=dock hidden><div id=clocks></div><div id=notice></div></div>"
          "<div id=updates class=sr role=status></div></body></html>\n");
 }

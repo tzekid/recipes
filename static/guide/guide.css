@@ -1,10 +1,10 @@
 @font-face { font-family:Grotesque; font-weight:400 800; font-display:block; src:url(/fonts/bricolagegrotesque.woff2) }
-body { --ink:#142954; --paper:#fbf8ee; --accent:#1544b2; --on:white; --wash:#dce7fa; --gold:#ffd757; font-size:1.08rem; line-height:1.62 }
+body { --ink:#502e2c; --paper:#fff9e4; --accent:#914458; --on:white; --wash:#fbe1e3; --gold:#ffd757; font-size:1.08rem; line-height:1.62 }
 main,.top { max-width:1100px; width:calc(100% - 44px); margin:auto }
 .top,.brand,nav,.cta { display:flex; align-items:center; font-weight:650 }
 .top { justify-content:space-between; padding-top:env(safe-area-inset-top); border-bottom:1px solid var(--ink); min-height:76px; font-size:1rem }
 .brand { gap:10px; font:800 1.53rem Grotesque,sans-serif; letter-spacing:-.05em }
-.brand img { width:34px; height:34px }
+.brand img { width:34px; height:34px; object-fit:contain }
 .top a,nav a { display:inline-flex; min-height:44px; align-items:center }
 .top a:last-child { color:var(--accent); text-decoration:underline; text-underline-offset:5px }
 .cover { display:grid; grid-template-columns:1.04fr 1fr; align-items:center; gap:5%; padding:clamp(34px,6.5vw,86px) 0 }
@@ -12,7 +12,7 @@ h1,h2,h3,.designs strong { font-family:Grotesque,sans-serif; letter-spacing:-.04
 h1 { font-size:clamp(4rem,8vw,6.9rem); line-height:.905; font-weight:800; letter-spacing:-.065em }
 .cover p { margin:26px 0; max-width:37ch; font-size:clamp(1.1rem,1.9vw,1.38rem); line-height:1.45; text-wrap:pretty }
 .cta { min-height:54px; width:fit-content; background:var(--accent); color:white; padding:12px 23px; border-radius:50px; font-size:1rem }
-.plates { position:relative; aspect-ratio:1.33; background:repeating-linear-gradient(45deg,#2353b734 0 15px,transparent 15px 30px),repeating-linear-gradient(-45deg,#2353b734 0 15px,transparent 15px 30px); border-radius:45%; transform:rotate(-8deg) }
+.plates { position:relative; aspect-ratio:1.33; background:repeating-linear-gradient(45deg,#dc8ea140 0 15px,transparent 15px 30px),repeating-linear-gradient(-45deg,#dc8ea140 0 15px,transparent 15px 30px); border-radius:45%; transform:rotate(-8deg) }
 .plates img { position:absolute; border:6px solid white; box-shadow:0 12px 22px #26130844; border-radius:50%; width:56%; height:auto; top:-7%; left:-3% }
 .plates img:nth-child(2) { width:49%; left:auto; right:-2%; top:1% }
 .plates img:nth-child(3) { top:auto; bottom:-13%; width:47%; left:9% }

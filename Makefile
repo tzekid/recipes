@@ -8,8 +8,8 @@ all: build/render
 		mkdir -p $$root/buttercup $$root/grove $$root/fridge $$root/dial $$root/picnic && \
 		ln -sfn grove $$root/night && ln -sfn picnic $$root/hotline; done
 	cd build/site && ../render > ../labels.html
-	# Keep bookmarked root recipes working. Open D at home and A in the comparison.
-	cd build/site && cp dial/*.html . && cp compare/buttercup/*.html compare/
+	# Keep direct recipe bookmarks and the comparison entry on Buttercup.
+	cd build/site && cp buttercup/*.html . && cp compare/buttercup/*.html compare/
 	sed '/<!-- labels -->/r build/labels.html' src/guide.html > build/site/guide/index.html
 serve: all
 	python3 -m http.server 7357 --bind 127.0.0.1 --directory build/site
