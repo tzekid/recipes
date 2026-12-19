@@ -2,9 +2,11 @@
 
 [Choose dinner](https://recipes.plosca.ru/) · [Compare five designs](https://recipes.plosca.ru/compare/) · [Read the decisions](https://recipes.plosca.ru/guide/)
 
-Three favourite dinners, written for a phone beside the stove. Pick a meal, change the ingredients, check off what you have and cook from the full method or one large step at a time. Two timers can run together.
+Four favourite meals, written for a phone beside the stove. Pick a meal, change the ingredients, check off what you have and cook from the full method or one large step at a time. Two timers can run together.
 
-The half-pan and whole-pan buttons change the nutrition estimate. The quantities always make a whole pan. Each combination has a direct URL, including the ten-egg version and the chili with Mexican tuna.
+The half-pan and whole-pan buttons change the nutrition estimate. The quantities always make a whole pan. Each combination has a direct URL, including [menemen with five eggs](https://recipes.plosca.ru/menemen-5.html) and the chili with Mexican tuna.
+
+The home page opens For Two (D). The comparison starts on Buttercup (A). Use A through E on a menu or recipe to switch designs. Tap Designs to collapse the controls. On iPhone or iPad, open a favourite menu in Safari, use Share → Add to Home Screen, leave Open as Web App on and tap Add. Each design has its own icon and launch menu. Opening new pages requires a connection.
 
 ## Build locally
 
@@ -20,7 +22,7 @@ The compiler checks and builds one C translation unit. It writes complete HTML u
 
 - [menu.h](src/menu.h) holds the variations, reference labels and portion arithmetic.
 - [method.h](src/method.h) contains the ingredient lists, instructions and check times.
-- [render.c](src/render.c) writes both the standalone pages and their comparison versions. One markup structure keeps the five designs in step.
+- [render.c](src/render.c) writes both the standalone pages and their comparison versions. It also creates a standalone web app manifest for each design. The original night and hotline paths remain available as aliases.
 - [guide.html](src/guide.html) explains the choices. Its nutrition table comes from the same data as the recipes.
 - [static](static/) contains the styles, icons, locally served fonts and photos. The small browser script handles cooking, timers and per-tab state. No data leaves the tab for storage.
 
@@ -37,7 +39,7 @@ npm install --prefix "$tools" playwright@1.61.1
 NODE_PATH="$tools/node_modules" make test
 ```
 
-For a release, run `URL=https://recipes.plosca.ru NODE_PATH="$tools/node_modules" node tests/journey.cjs`. The tests cover the three meals, nutrition, changes across designs, the checklist, JavaScript disabled, cooking steps, simultaneous timers, pause, reload and expiry. Playwright advances the clock. A real device is still needed to check the chime and screen wake behaviour. Background tabs can suspend sound.
+For a release, run `URL=https://recipes.plosca.ru NODE_PATH="$tools/node_modules" node tests/journey.cjs`. The tests cover all four meals, nutrition, changes across designs, the checklist, JavaScript disabled, cooking steps, simultaneous timers, pause, reload and expiry. Playwright advances the clock. A real device is still needed to check the chime and screen wake behaviour. Background tabs can suspend sound.
 
 ## Publish
 

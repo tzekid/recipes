@@ -1,0 +1,74 @@
+@font-face { font-family:Note; src:url(/fonts/caveat.woff2); font-weight:700; font-display:block }
+body {
+  --ink:#3b2546; --paper:#f0e9fa; --accent:#85325e; --on:white; --wash:#f6e1ea; --pen:#514288;
+  --display:700 1rem Georgia,serif; --tracking:-.045em; --pill:11px; --radius:10px; --art:url(/heart.svg); --sheet:#fffef9;
+  background-image:linear-gradient(#9173ba1c 1px, transparent 1px),linear-gradient(90deg,#9173ba1c 1px, transparent 1px);
+  background-size:23px 23px
+}
+.mast { justify-content:center; flex-direction:column; padding:22px 0 42px; gap:15px }
+.mast h1,.wordmark { font:700 clamp(3rem,6.6vw,5.8rem)/1 Note,cursive; letter-spacing:-.043em; transform:rotate(-2deg); gap:.13em }
+.mast h1::before,.wordmark::before { width:.68em; height:.66em; order:2; transform:rotate(11deg) }
+.mast .portion { flex-direction:row; gap:12px }
+.mast .portion nav { background:var(--sheet); border:1px solid #88416a33 }
+.choices { gap:clamp(17px,2.1vw,30px) }
+.dish {
+  gap:15px; padding:14px; padding-bottom:18px; background:var(--sheet); border-radius:var(--radius);
+  box-shadow:1px 2px 2px #4e256526,1px 12px 19px -5px #392a4426; transform:rotate(-1.3deg)
+}
+.dish:nth-child(even) { transform:rotate(1.3deg) }
+.dish::before,.recipe .bar::before {
+  --tape:#ffc4d8; content:""; position:absolute; z-index:1; top:-11px; left:calc(50% - 40px); height:26px; width:80px;
+  background:conic-gradient(transparent 25%,#fff5 0 50%,transparent 0 75%,#fff5 0) 0 0/13px 13px, var(--tape);
+  opacity:.89; transform:rotate(-6deg)
+}
+.dish:nth-child(2)::before { --tape:#ffd776; transform:rotate(5deg) }
+.dish:nth-child(3)::before { --tape:#a3d8c8 }
+.dish:nth-child(4)::before { --tape:#aba4e0; transform:rotate(4deg) }
+.dish .picture { aspect-ratio:1.12; border-radius:6px; overflow:hidden }
+.dish .title { align-items:baseline; gap:7px }
+.dish .title h2 { font-size:clamp(1.35rem,1.8vw,1.75rem) }
+.caption p,.variants p { color:var(--pen); font:700 1.4rem/1.1 Note,cursive; letter-spacing:-.014em }
+.caption p { margin:8px 0 15px }
+.dish .stats { border-top:1px solid #7366b545; padding-top:11px }
+.dish .go { display:none }
+.dish .duration { font-size:.84rem; color:#84355a }
+.dish .duration svg { display:none }
+.recipe .bar { position:relative; border-color:#c22a2566 }
+.recipe .bar::before { top:-10px; height:21px; transform:rotate(3deg) }
+.wordmark { font-size:clamp(1.6rem,3vw,2.57rem) }
+.ingredients li,#method li { border-color:#51358339 }
+#method li::before { color:var(--accent); background:none; font:700 2.2rem/.8 Note,cursive }
+.variants p { font-size:1.32rem }
+@media (min-width:701px) and (max-width:1059px) {
+  .dish .picture { aspect-ratio:1.65 }
+  .dish .title h2 { font-size:1.6rem }
+  .caption p { font-size:1.34rem; margin-bottom:10px }
+  .choices { gap:32px 22px }
+}
+@media (min-width:1060px) and (max-width:1230px) {
+  .dish .duration { position:absolute; top:-55px; right:8px; background:#fffef9; padding:6px 9px; border-radius:7px }
+}
+@media (max-width:700px) {
+  .mast { padding:15px 0 20px; gap:10px }
+  .mast h1 { font-size:clamp(2.5rem,11vw,3.8rem) }
+  .choices { gap:15px }
+  .dish,.dish:nth-child(even) { padding:10px 12px; gap:14px; transform:none }
+  .dish::before { height:18px; width:59px; top:-6px; left:8% }
+  .dish .picture { width:32%; aspect-ratio:auto; align-self:stretch }
+  .dish .picture img { height:100%; width:100%; position:absolute }
+  .dish .title { gap:4px 8px; align-items:center }
+  .dish .title h2 { font-size:clamp(1.23rem,5.15vw,1.7rem) }
+  .dish .duration { font-size:.78rem }
+  .caption p { font-size:clamp(1.12rem,5.25vw,1.4rem); margin:4px 0 5px }
+  .dish .stats { padding-top:7px }
+  .recipe .bar .wordmark { font-size:clamp(1.3rem,5.95vw,1.72rem) }
+}
+@media (max-width:380px) {
+  .dish .picture { width:27% }
+  .dish .duration { font-size:.73rem }
+}
+@media (min-width:701px) and (max-width:1059px) and (orientation:landscape) {
+  .home .dish .picture { aspect-ratio:1 }
+  .home .dish .duration { padding:4px 9px; background:#fff7d1; border-radius:6px }
+  .home .dish::before { left:10% }
+}

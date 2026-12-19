@@ -11,6 +11,12 @@ static void ingredients(FILE *out, Meal m) {
         item(out,"4 pork neck steaks <small>Schweinenackensteaks</small>",grams(m,Neck)," g");
         item(out,"Olive or frying oil",grams(m,Oil)," g");
         item(out,"Salt and black pepper",0,"");
+    } else if (d == Menemen) {
+        item(out,"Ripe tomatoes",grams(m,Tomato)," g");
+        item(out,"Mild green peppers <small>Sweet pointed peppers or sivri biber</small>",grams(m,Pepper)," g");
+        item(out,m.amount == 1 ? "Egg" : "Eggs",m.amount,"");
+        item(out,"Olive oil",grams(m,Oil)," g");
+        item(out,"Salt and black pepper",0,"");
     } else if (scramble(d)) {
         if (rice(d)) {
             item(out,"Cooked rice <small>1 pouch of ready rice</small>",grams(m,Rice)," g");
@@ -81,6 +87,19 @@ static void scramble_method(FILE *out, Meal m) {
         "Keep scraping and folding over gentle heat. Check after 2 minutes and keep cooking until the eggs are set throughout. A big batch takes longer.",120,"Scramble");
     else step(out,"Fold and serve","Stir until the rice is steaming hot throughout and the feta has softened.",0,"");
 }
+static void menemen_method(FILE *out, int eggs) {
+    step(out,"Prep the vegetables",
+         "Halve the tomatoes and grate the cut sides into a bowl. Keep the juice and discard the skins. Deseed the peppers and slice them into thin rings.",0,"");
+    step(out,"Soften the peppers",
+         "Heat the olive oil in a wide frying pan over medium heat. Stir the peppers for about 4 minutes, until soft and fragrant.",240,"Peppers");
+    step(out,"Cook down the tomatoes",
+         "Add the tomatoes, their juice and a pinch of salt. Simmer uncovered for 7–9 minutes, stirring now and then. Draw a spatula through the sauce. The trail should close slowly.",480,"Tomatoes");
+    step(out,eggs == 1 ? "Fold in the egg" : "Fold in the eggs",
+         eggs == 1 ? "Turn the heat low. Crack the egg into the pan and break the yolk. Fold gently until the egg is set but still tender. Season with black pepper and serve straight away."
+                   : "Turn the heat low. Crack the eggs into the sauce and break the yolks. Fold slowly, leaving soft yellow ribbons. Check after 2 minutes. Once the eggs are set, season with black pepper and serve straight away.",
+         eggs == 1 ? 0 : 120,"Menemen");
+}
+
 static void chili_method(FILE *out, Dish d) {
     step(out, beans(d) ? "Pan 1 · Warm the beans" : d == ChiliTuna ? "Heat the chili" : "Pan 1 · Heat the chili",
          beans(d) ? "Drain the kidney beans. Add a splash of water and warm gently, stirring so they don’t catch. Check after 5 minutes. Keep warm while you finish the topping."
@@ -102,6 +121,7 @@ static void chili_method(FILE *out, Dish d) {
 }
 static void method(FILE *out, Meal m) {
     if (m.dish == Pork) pork_method(out);
+    else if (m.dish == Menemen) menemen_method(out,m.amount);
     else if (scramble(m.dish)) scramble_method(out,m);
     else chili_method(out,m.dish);
 }

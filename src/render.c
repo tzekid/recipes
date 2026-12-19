@@ -7,14 +7,14 @@
 #define html(s) fputs((s), out)
 #define emit(...) fprintf(out, __VA_ARGS__)
 
-typedef enum { Plate, Night, Fridge, Dial, Hotline } Style;
+typedef enum { Plate, Grove, Fridge, Dial, Picnic } Style;
 typedef struct { Text dir, css, name, color, type; } Design;
 static const Design styles[] = {
-    [Plate]   = {"",         "plate",   "Blue Plate",    "#fffcf2", "shrikhand"},
-    [Night]   = {"night/",   "night",   "Night Service", "#132123", "bricolagegrotesque"},
-    [Fridge]  = {"fridge/",  "fridge",  "On the fridge", "#dce7df", "caveat"},
-    [Dial]    = {"dial/",    "dial",    "Dial",          "#e8e7e1", "figtree"},
-    [Hotline] = {"hotline/", "hotline", "Hotline",       "#d72818", "barlowcondensed"},
+    [Plate]   = {"buttercup/", "buttercup", "Buttercup",     "#fff6cf", "shrikhand"},
+    [Grove]   = {"grove/",  "grove",     "Lemon Grove",   "#f8f8e9", "dmserifdisplay"},
+    [Fridge]  = {"fridge/", "notes",     "Kitchen Notes", "#f1e9fa", "caveat"},
+    [Dial]    = {"dial/",   "two",       "For Two",       "#dff3ea", "figtree"},
+    [Picnic]  = {"picnic/", "picnic",    "Peach Picnic",  "#fff1ea", "bricolagegrotesque"},
 };
 typedef struct { Style style; bool compare, whole; Meal meal; } Page;
 
@@ -32,18 +32,16 @@ static void link_to(FILE *out, Page page, const char *css) {
     html("\"");
 }
 static void compare_bar(FILE *out, Page page) {
-    html("<nav class=compare aria-label='Compare designs'><div><span>Design</span>");
-    for (Style s = Plate; s <= Hotline; ++s) {
+    html("<nav class=compare aria-label='Compare designs'><details open>"
+         "<summary>Designs<svg viewBox='0 0 16 16' aria-hidden=true><path d='m4 6 4 4 4-4'/></svg></summary><div>");
+    for (Style s = Plate; s <= Picnic; ++s) {
         Page other = page;
         other.style = s;
         link_to(out, other, "style-link");
-        emit(" aria-label='%c · %s' title='%s'%s>%c</a>", 'A'+(int)s, styles[s].name,
-            styles[s].name, s == page.style ? " aria-current=page" : "", 'A'+(int)s);
+        emit(" aria-label='%c · %s'%s>%c<span aria-hidden=true>%s</span></a>", 'A'+(int)s,
+             styles[s].name, s == page.style ? " aria-current=page" : "", 'A'+(int)s, styles[s].name);
     }
-    page.compare = false;
-    link_to(out, page, "solo");
-    html(" aria-label='View without switcher' title='View without switcher'><svg viewBox='0 0 24 24' aria-hidden=true><path d='M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5'/></svg><span>Clean view</span></a>"
-         "<a href='/guide/' class=guide>Guide</a></div></nav>");
+    html("<a href='/guide/' class=guide>Guide</a></div></details></nav>");
 }
 static void start(FILE *out, Page p) {
     const Design *s = &styles[p.style];
@@ -51,9 +49,14 @@ static void start(FILE *out, Page p) {
          "<meta name=viewport content='width=device-width,initial-scale=1,viewport-fit=cover'>");
     emit("<title>%s · %s</title><meta name=theme-color content='%s'>", recipes[p.meal.dish].name, s->name, s->color);
     emit("<link rel=preload href='/fonts/%s.woff2' as=font type='font/woff2' crossorigin>", s->type);
-    emit("<link rel=icon href=/pan.svg><link rel=stylesheet href=/kitchen.css><link rel=stylesheet href=/%s.css>"
+    emit("<link rel=manifest href='/%sapp.webmanifest'><link rel=apple-touch-icon sizes=180x180 href='/icons/%s-180.png'>"
+         "<link rel=icon type='image/png' sizes=192x192 href='/icons/%s-192.png'>"
+         "<meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes>"
+         "<meta name=apple-mobile-web-app-status-bar-style content=default>"
+         "<meta name=apple-mobile-web-app-title content='%s'>",s->dir,s->css,s->css,s->name);
+    emit("<link rel=stylesheet href=/kitchen.css><link rel=stylesheet href=/%s.css>"
          "<script src=/cook.js defer></script></head><body class='%s %s'>",s->css,s->css,p.meal.dish == Menu ? "home" : "detail");
-    if (p.compare) compare_bar(out, p);
+    compare_bar(out, p);
 }
 static void portion(FILE *out, Page p) {
     html("<div class=portion><span>");
@@ -82,15 +85,15 @@ static void photo(FILE *out, Page page, bool thumbnail) {
     const Recipe *r = &recipes[page.meal.dish];
     // Match the visible crop, including its height when object-fit covers a tall card.
     Text sizes = "(max-width: 700px) 30vw, (max-width: 1000px) 25vw, 360px";
-    if (page.style == Night) sizes = "(max-width: 700px) min(318px, calc(60vw - 19px)), 510px";
-    if (page.style == Dial) sizes = "(max-width: 700px) min(159px, 32vw), 162px";
+    if (page.style == Grove) sizes = "(max-width: 700px) 32vw, (max-width: 1050px) 37vw, 290px";
+    if (page.style == Dial) sizes = "(max-width: 700px) 32vw, 177px";
     if (page.style == Plate) sizes = "(max-width: 700px) 31vw, (max-width: 1000px) 24vw, 285px";
     if (thumbnail) sizes = "(max-width: 700px) 107px, 145px";
     emit("<img src='/img/%s-440.webp' srcset='/img/%s-440.webp 440w, /img/%s.webp 960w' "
          "sizes='%s' width=440 height=440 alt=''>", r->photo, r->photo, r->photo, sizes);
 }
 static void duration(FILE *out, Meal m) {
-    int extra = scramble(m.dish) && m.amount >= 8 ? 2 : 0;
+    int extra = (m.dish == Menemen || scramble(m.dish)) && m.amount >= 8 ? 2 : 0;
     emit("<span class=duration><svg viewBox='0 0 24 24' aria-hidden=true><circle cx='12' cy='12' r='9'/>"
          "<path d='M12 6v6l4 2'/></svg>%d min</span>", recipes[m.dish].minutes + extra);
 }
@@ -153,7 +156,9 @@ static void variants(FILE *out, Page p) {
     Dish d = p.meal.dish;
     if (d == Pork) return;
     html("<section class=variants aria-label='Choose ingredients'>");
-    if (scramble(d)) {
+    if (d == Menemen) {
+        egg_count(out,p);
+    } else if (scramble(d)) {
         int n = p.meal.amount ? p.meal.amount : 5;
         html("<div class=options>");
         option(out,p,(Meal){Scramble,n},"All three");
@@ -216,9 +221,16 @@ static void recipe(FILE *out, Page p) {
     method(out,p.meal);
     html("</ol></section></div></main>");
 }
-static void footer(FILE *out) {
-    html("<footer><a href='/guide/#nutrition'>How we estimate nutrition</a>");
-
+static void footer(FILE *out, Page page) {
+    html("<footer>");
+    if (page.meal.dish == Menu) {
+        html("<details class=install><summary><svg viewBox='0 0 24 24' aria-hidden=true>"
+             "<path d='M8 9H4v12h16V9h-4M12 15V2m-5 5 5-5 5 5'/></svg>Add to Home Screen</summary>");
+        emit("<p>To save <b>%s</b> on iPhone or iPad, open <b>Share</b> in Safari. Look under the page menu or ••• if needed.</p>"
+             "<p>Tap <b>View More</b> if shown. Choose <b>Add to Home Screen</b>, turn on <b>Open as Web App</b> and tap <b>Add</b>.</p></details>",
+             styles[page.style].name);
+    }
+    html("<a href='/guide/#nutrition'>How we estimate nutrition</a>");
     html("</footer><div id=dock hidden><div id=clocks></div><div id=notice></div></div>"
          "<div id=updates class=sr role=status></div></body></html>\n");
 }
@@ -239,13 +251,31 @@ static void generate(Page p) {
     start(out,p);
     if (meal.dish == Menu) menu(out,p);
     else recipe(out,p);
-    footer(out);
+    footer(out,p);
     int failed = ferror(out);
     if (fclose(out) || failed) { perror(filename); exit(EXIT_FAILURE); }
 }
 
+// An icon launches the menu in the design that was on screen at installation.
+static void manifest(const Design *s) {
+    char name[64];
+    Text dir = s->dir;
+    int count = snprintf(name,sizeof name,"%sapp.webmanifest",dir);
+    if (count < 0 || (size_t)count >= sizeof name) exit(EXIT_FAILURE);
+    FILE *_Owned _Nullable out = fopen(name,"w");
+    if (!out) { perror(name); exit(EXIT_FAILURE); }
+    emit("{\"name\":\"%s\",\"short_name\":\"%s\",\"lang\":\"en\","
+         "\"id\":\"/%s\",\"start_url\":\"/%s\",\"scope\":\"/\",\"display\":\"standalone\","
+         "\"background_color\":\"%s\",\"theme_color\":\"%s\",\"icons\":["
+         "{\"src\":\"/icons/%s-192.png\",\"type\":\"image/png\",\"sizes\":\"192x192\"},"
+         "{\"src\":\"/icons/%s-512.png\",\"type\":\"image/png\",\"sizes\":\"512x512\",\"purpose\":\"any maskable\"}]}\n",
+         s->name,s->name,dir,dir,s->color,s->color,s->css,s->css);
+    int failed = ferror(out);
+    if (fclose(out) || failed) { perror(name); exit(EXIT_FAILURE); }
+}
+
 static void pages(Meal meal) {
-    for (Style s = Plate; s <= Hotline; ++s) {
+    for (Style s = Plate; s <= Picnic; ++s) {
         for (int i = 0; i < 4; ++i) generate((Page){s, (i & 2) != 0, (i & 1) != 0, meal});
     }
 }
@@ -258,10 +288,12 @@ static void nutrition_table(FILE *out) {
     }
 }
 int main(void) {
+    for (size_t i = 0; i < COUNT(styles); ++i) manifest(&styles[i]);
     pages((Meal){Menu,0});
     pages((Meal){Pork,0});
     pages((Meal){RiceFeta,0});
     for (int n = 1; n <= 10; ++n) {
+        pages((Meal){Menemen,n});
         pages((Meal){Scramble,n});
         pages((Meal){EggRice,n});
         pages((Meal){EggFeta,n});

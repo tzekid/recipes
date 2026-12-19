@@ -1,0 +1,61 @@
+@font-face { font-family:Picnic; src:url(/fonts/bricolagegrotesque.woff2); font-weight:400 800; font-display:block }
+body {
+  --ink:#592e31; --paper:#ffefe8; --accent:#97394c; --on:white; --wash:#ffe1d1; --step:#ffe0db;
+  --display:770 1rem Picnic, sans-serif; --tracking:-.041em; --radius:22px; --art:url(/art/peach.webp);
+  --line:#804c4438; --sheet:#fffef6; --frame:1120px;
+  background-image:linear-gradient(90deg, #f8a68828 50%,transparent 50%),linear-gradient(#f8a68828 50%,transparent 50%);
+  background-size:44px 44px
+}
+.mast { justify-content:center; flex-direction:column; gap:9px; padding:22px 0 28px }
+.mast h1 { font-size:clamp(3.35rem,6.35vw,5.25rem); color:#93364e; text-shadow:0 3px #fff8f1; gap:.12em }
+.mast h1::before { transform:rotate(-12deg); height:1.04em; width:1.05em }
+.mast .portion { flex-direction:row; gap:12px }
+.mast .portion nav { background:#fffbf5; box-shadow:0 1px 3px #9b676324 }
+.choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px }
+.dish {
+  display:flex; flex-direction:row; background:#fffdf6; border-radius:22px; overflow:hidden; border:1px solid #ac574a40;
+  box-shadow:0 4px #b95d4630,0 8px 18px #972d4610
+}
+.dish .picture { aspect-ratio:auto; width:40%; overflow:hidden }
+.dish .picture img { position:absolute; inset:0 }
+.dish .picture::after {
+  content:""; position:absolute; top:0; bottom:0; right:-1px; width:9px;
+  background:radial-gradient(9px at 100% 50%,#fffdf6 91%,transparent 98%) 0 0/100% 17px
+}
+.dish .caption { padding:clamp(18px,2vw,28px) clamp(14px,1.8vw,22px); min-height:228px }
+.dish .title h2 { font-size:clamp(1.7rem,2.52vw,2.3rem); color:#8f2f47 }
+.dish .duration { position:absolute; top:15px; left:15px; background:#fff8ea; padding:6px 10px; border-radius:20px; font-size:.84rem }
+.dish .caption { position:static; flex:1 }
+.caption p { margin:11px 0 17px }
+.dish .stats { border-top:2px dashed #ce8b7966; padding-top:14px }
+.dish .stats dd { font-family:Picnic,sans-serif; font-size:1.3rem }
+.dish .go { display:none }
+.ingredients { padding:16px; border:2px dashed #e6a295; background:#fff2e8; border-radius:18px }
+.recipe h1,.wordmark,.ingredients h2,.method-head h2 { color:#8e3044 }
+#method li::before { background:#f9c9b9; border-radius:10px; transform:rotate(-5deg) }
+.cooking { background-image:none }
+@media (min-width:701px) and (max-width:925px) {
+  .dish { flex-direction:column }
+  .dish .picture { width:100%; aspect-ratio:1.9 }
+  .dish .picture::after { top:auto; height:10px; width:100%; background:radial-gradient(9px at 50% 100%,#fffdf6 91%,transparent 98%) 0 0/17px 100% }
+  .dish .caption { padding:12px 18px 18px; min-height:172px }
+}
+@media (max-width:700px) {
+  body { background-size:26px 26px }
+  .mast { gap:12px; padding:16px 0 }
+  .mast h1 { font-size:clamp(2.15rem,9.7vw,3rem) }
+  .choices { display:flex; gap:10px }
+  .dish { gap:0; padding:0; align-items:stretch; border-radius:17px }
+  .dish .picture { width:33.5%; aspect-ratio:auto }
+  .dish .caption { padding:12px 14px 12px 10px; min-height:0 }
+  .dish .duration { position:absolute; bottom:10px; top:auto; left:8px; padding:5px 8px; font-size:.795rem }
+  .dish .title h2 { font-size:clamp(1.35rem,5.9vw,1.85rem) }
+  .caption p { font-size:.895rem; margin:5px 0 7px; line-height:1.24 }
+  .dish .stats { padding-top:8px }
+  .dish .stats dd { font-size:1.09rem }
+  .bar .wordmark { font-size:clamp(1.05rem,4vw,1.25rem) }
+}
+@media (max-width:360px) {
+  .dish .stats dd { font-size:1rem }
+  .dish .stats dt { font-size:.715rem }
+}

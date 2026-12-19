@@ -1,0 +1,77 @@
+@font-face { font-family:Butter; src:url(/fonts/shrikhand.woff2); font-display:block }
+body {
+  --ink:#1f3870; --paper:#fff6cf; --accent:#224899; --on:#fffef6; --wash:#e1edff; --sheet:#fffdf5;
+  --display:400 1rem Butter,Georgia,serif; --tracking:-.032em; --step:#ffdc6b; --radius:22px;
+  --art:url(/art/buttercup.webp); --lemon:#ffdf77; --line:#4265a545;
+  background-image:linear-gradient(90deg, #ffdb5c12 50%,transparent 50%); background-size:50px 100%
+}
+.home::before {
+  content:""; display:block; height:32px;
+  background:conic-gradient(#4b77bf 25%,#afcaf1 0 50%,#fffdf5 0 75%,#afcaf1 0) 0 0/32px 32px;
+  mask:radial-gradient(16px at 50% 16px,#000 96%,transparent) 0 0/32px 100%,linear-gradient(#000 52%,transparent 52%)
+}
+.mast { flex-direction:column; padding:clamp(18px,3.4vh,42px) 0 clamp(20px,4vh,50px); gap:8px }
+.mast h1 { font-size:clamp(3.8rem,6.6vw,6.35rem); color:#234993; text-shadow:0 .044em white; gap:.14em }
+.mast h1::before,.mast h1::after {
+  content:""; width:1.24em; height:1.24em; background:var(--art) center/contain no-repeat; transform:rotate(-17deg)
+}
+.mast h1::after { transform:scaleX(-1) rotate(-17deg) }
+.mast .portion { flex-direction:row; gap:13px }
+.mast .portion nav { background:#fffef6; box-shadow:0 0 0 1px #bdad7d73 }
+.dish {
+  background:var(--sheet); border:1px solid #b5c7e9; border-radius:var(--radius); padding:22px clamp(14px,1.4vw,21px) 20px;
+  box-shadow:inset 0 0 0 5px var(--sheet),inset 0 0 0 6px #b6c8ea,0 5px 0 #eddb9b90;
+  align-items:center; gap:26px
+}
+.dish .picture { width:min(90%,232px) }
+.picture img,.overview .picture img { border-radius:50%; clip-path:circle(47%); transform:scale(1.022) }
+.picture { background:white; border-radius:50%; box-shadow:0 6px 12px -5px #37200245,0 1px 3px #20160842,inset 0 0 0 2px #e2ddcd }
+.picture::after { content:""; position:absolute; inset:2.5%; border:2px solid #2855a2; border-radius:50% }
+.dish .title { justify-content:center }
+.caption { width:100%; text-align:center }
+.caption p { max-width:30ch; margin-inline:auto; align-self:center; color:#304874 }
+.dish .duration {
+  position:absolute; bottom:calc(100% + 24px); right:2%; background:var(--lemon); padding:6px 11px;
+  transform:rotate(-5deg); border:1.5px solid var(--ink); border-radius:50px; box-shadow:0 2px var(--ink)
+}
+.dish .stats { padding-top:13px; border-top:1px dashed #153a9960; text-align:center }
+.dish .go { display:none }
+.recipe .bar { border-bottom:3px double #6f94d3 }
+.recipe .wordmark { color:var(--accent) }
+.ingredients { padding-block:14px 0; border-top:8px solid; border-image:repeating-linear-gradient(90deg,#4d71bc 0 9px,#abc3ec 9px 18px) 8 }
+#method li::before { font:var(--display); padding-top:2px; line-height:1 }
+@media (min-width:701px) and (max-width:1059px) {
+  .mast h1 { font-size:3.6rem }
+  .mast { padding:12px 0 22px; gap:6px }
+  .dish { gap:17px; padding:16px 21px }
+  .dish .picture { width:clamp(140px,18vh,187px) }
+  .dish .duration { bottom:calc(100% + 24px); right:4% }
+  .caption p { margin:5px 0 8px }
+  .dish .stats { padding-top:8px }
+}
+@media (max-width:700px) {
+  .home::before { height:20px; background-size:20px 20px; mask:radial-gradient(10px at 50% 10px,#000 96%,transparent) 0 0/20px 100%,linear-gradient(#000 52%,transparent 52%) }
+  .menu { width:min(calc(100% - 24px),540px) }
+  .mast { padding:10px 0 14px }
+  .mast .portion { gap:9px }
+  .mast h1 { font-size:clamp(2rem,10vw,3.3rem); gap:.08em }
+  .dish { flex-direction:row-reverse; gap:14px; padding:13px 15px; border-radius:19px }
+  .dish .title { justify-content:start }
+  .title h2 { font-size:clamp(1.36rem,6.15vw,1.8rem) }
+  .dish .caption { position:static; text-align:left }
+  .caption p { margin:5px 0 8px; max-width:100%; font-size:.9rem; line-height:1.27 }
+  .dish .picture { width:32%; margin-bottom:9px }
+  .dish .duration { right:7%; bottom:12px; padding:4px 8px; font-size:.79rem; border-width:1px }
+  .dish .stats { border:0; padding-top:0; margin:0; text-align:left }
+}
+@media (max-width:370px) {
+  .dish { padding:14px; gap:11px }
+  .dish .picture { width:30% }
+  .dish .duration { right:4%; bottom:16px }
+  .dish .stats dd { font-size:1rem }
+  .caption p { font-size:.87rem }
+}
+.ingredients { background:#fff8dc; padding:14px 15px 6px; border-radius:0 0 17px 17px }
+@media (min-width:701px) and (max-width:1059px) and (orientation:portrait) {
+  .dish .duration { right:calc(50% - clamp(70px,9vh,94px)) }
+}

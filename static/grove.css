@@ -1,0 +1,68 @@
+@font-face { font-family:Grove; src:url(/fonts/dmserifdisplay.woff2); font-display:block }
+body {
+  --ink:#1e4438; --paper:#f8f8e9; --accent:#255a44; --on:#fffef6; --wash:#e3eedb; --step:#ffe793;
+  --display:400 1rem Grove,Georgia,serif; --tracking:-.03em; --art:url(/art/lemons.webp);
+  --line:#2a59493d; --radius:23px; --sheet:#fffef5; --trim:#d5e0c4
+}
+.home::before {
+  content:""; display:block; height:24px;
+  background:radial-gradient(circle,#fff6ca 0 10%, transparent 12%),conic-gradient(from 45deg,#629077 25%,#ebefda 0 50%,#629077 0 75%,#ebefda 0);
+  background-size:24px 24px; border-bottom:3px double var(--accent)
+}
+.mast { padding:clamp(18px,3vw,40px) 0; border-bottom:1px solid var(--accent) }
+.mast h1 { font-size:clamp(3rem,5.7vw,5.4rem); letter-spacing:-.056em }
+.mast h1::before { transform:rotate(-13deg) }
+.mast .portion { flex-direction:column; gap:5px }
+.mast .portion nav { border:1px solid #21492f20 }
+.choices { margin-top:5px; border-block:1px solid var(--accent); padding-block:clamp(22px,3.2vw,44px); gap:0 }
+.dish { padding-inline:clamp(16px,1.6vw,26px); text-align:center; gap:22px; align-items:center }
+.dish+.dish { border-left:1px solid var(--line) }
+.dish .picture { width:98%; aspect-ratio:1/1.09; border-radius:50% 50% 14px 14px / 47% 47% 14px 14px; overflow:hidden; outline:1px solid #4d754e; outline-offset:4px }
+.dish .picture img { transform:scale(1.16) }
+.dish .caption { width:100% }
+.dish .title { justify-content:center }
+.dish .title h2 { font-size:clamp(1.7rem,2.35vw,2.25rem) }
+.dish .duration { position:absolute; top:-43px; padding:5px 11px; background:#ffeb98; color:#3e4521; border-radius:30px; border:1px solid #af9649 }
+.dish .stats { border-radius:14px; padding:12px 10px; background:#e5eedc }
+.caption p { color:#355247 }
+.dish .go { display:none }
+.ingredients { background:#ebf1df; border-radius:18px; padding:16px }
+.ingredients h2,.method-head h2 { font-size:1.66rem }
+#method h3 { font:400 1.4rem/1.14 Grove,serif }
+#method li::before { border-radius:65% 35% 65% 35%; background:#ffea8b; color:#45421f }
+.bar { border-bottom:3px double var(--accent) }
+@media (min-width:701px) and (max-width:1059px) {
+  .choices { row-gap:32px }
+  .dish:nth-child(3) { border-left:0 }
+  .dish .picture { aspect-ratio:1.48; border-radius:160px 160px 12px 12px / 112px 112px 12px 12px; max-width:295px }
+  .dish .picture img { transform:none }
+  .caption p { margin:8px auto 12px; max-width:30ch }
+}
+@media (max-width:700px) {
+  .home::before { height:16px; background-size:16px 16px }
+  .mast { padding:8px 0 12px; gap:8px }
+  .mast h1 { font-size:clamp(2.35rem,10vw,3rem) }
+  .mast .portion { flex-direction:row; gap:9px }
+  .choices { gap:0; padding-block:0; margin-top:3px }
+  .dish { padding:12px 3px; text-align:left; gap:18px }
+  .dish+.dish { border-left:0; border-top:1px solid var(--line) }
+  .dish .picture { width:29%; margin:0 0 7px 3px }
+  .dish .caption { position:static }
+  .dish .title { justify-content:start }
+  .dish .title h2 { font-size:clamp(1.48rem,6.25vw,1.86rem) }
+  .dish .duration { left:3.3%; bottom:11px; top:auto; font-size:.78rem; padding:4px 8px }
+  .dish .stats { padding:7px 9px; border-radius:11px }
+  .dish .stats dd { font-size:1rem }
+  .dish .stats dt { font-size:.74rem }
+  .caption p { font-size:.89rem; line-height:1.24 }
+}
+@media (max-width:380px) {
+  .dish .duration { left:2%; bottom:20px }
+  .dish .stats { padding-inline:6px }
+  .dish { gap:14px }
+}
+.overview .picture img { border-radius:50% 50% 12px 12px }
+@media (min-width:701px) and (max-width:1059px) and (orientation:landscape) {
+  .home .dish .picture { aspect-ratio:.96 }
+  .choices { padding-block:6px; row-gap:6px }
+}

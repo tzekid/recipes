@@ -15,7 +15,8 @@ h1 { font-size:clamp(4rem,8vw,6.9rem); line-height:.905; font-weight:800; letter
 .plates { position:relative; aspect-ratio:1.33; background:repeating-linear-gradient(45deg,#2353b734 0 15px,transparent 15px 30px),repeating-linear-gradient(-45deg,#2353b734 0 15px,transparent 15px 30px); border-radius:45%; transform:rotate(-8deg) }
 .plates img { position:absolute; border:6px solid white; box-shadow:0 12px 22px #26130844; border-radius:50%; width:56%; height:auto; top:-7%; left:-3% }
 .plates img:nth-child(2) { width:49%; left:auto; right:-2%; top:1% }
-.plates img:last-child { top:auto; bottom:-10%; width:50%; left:25% }
+.plates img:nth-child(3) { top:auto; bottom:-13%; width:47%; left:9% }
+.plates img:last-child { top:auto; bottom:-10%; width:43%; left:54% }
 nav { border-block:2px solid; justify-content:space-around; gap:0 20px; flex-wrap:wrap; padding-block:6px }
 nav a:hover,.top a:hover { color:var(--accent); text-decoration:underline }
 section { padding:clamp(40px,6vw,82px) 0; border-bottom:1px solid var(--ink); display:grid; grid-template-columns:1fr 2fr; gap:7% }
@@ -36,11 +37,7 @@ details[open] { padding-bottom:22px }
 .designs a { display:grid; grid-template-columns:60px 1fr; gap:18px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); font-size:1rem; line-height:1.45 }
 .designs a:hover strong { text-decoration:underline }
 .designs strong { display:block; font-size:1.37rem; margin-bottom:4px }
-.designs b { display:grid; place-items:center; height:60px; font:800 1.9rem Grotesque,sans-serif; background:#1748ba; color:var(--gold); border-radius:50% }
-.designs a:nth-child(2) b { border-radius:12px; background:#0e2021 }
-.designs a:nth-child(3) b { color:#b83027; background:#dce7df; transform:rotate(-6deg); border-radius:1px }
-.designs a:nth-child(4) b { color:#16201a; background:#ff6425; border:5px solid #252724 }
-.designs a:nth-child(5) b { color:white; background:#d32516; border-radius:0 }
+.designs img { width:100%; height:auto; border-radius:24% }
 .pipeline { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; border-block:2px solid var(--ink) }
 .pipeline li { padding:14px 10px; background:var(--wash); font-size:.94rem; line-height:1.4 }
 .pipeline li:nth-child(2) { background:var(--gold) }
@@ -71,7 +68,6 @@ footer { margin-top:18px }
   .sum { padding:16px }
   .pipeline { grid-template-columns:1fr 1fr }
   .designs a { grid-template-columns:48px 1fr; gap:14px }
-  .designs b { height:48px }
 }
 @media (max-width:500px) {
   body { font-size:1.025rem }
