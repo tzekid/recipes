@@ -25,7 +25,7 @@ async function open(browser, width, height, scripts = true, timed = false) {
 async function layout(page) {
   const failures = await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].map(image => image.decode()));
+    await Promise.all([...document.images].filter(img => img.getClientRects().length).map(image => image.decode()));
     const found = [];
     if (document.body.scrollWidth > innerWidth + 1) found.push('horizontal overflow');
     for (const item of document.querySelectorAll('.dish, .option, button, .serving, label, .compare a, .compare summary')) {
@@ -140,8 +140,12 @@ async function homeScreen(browser) {
   const p = await open(browser, 393, 852, true, true);
   await p.goto(base + '/');
   assert.equal(await p.locator('h1').innerText(),'For Two');
-  await p.locator('.install summary').click();
-  assert.match(await p.locator('.install').innerText(), /Open as Web App/);
+  await click(p, 'Install');
+  assert.match(await p.locator('#install:visible').innerText(), /Open as Web App/);
+  assert.match(await p.locator('#install h2').innerText(),/For Two/);
+  await p.locator('#install img').evaluate(image => image.decode());
+  await click(p, 'Got it');
+  assert.equal(await p.locator('#install').isVisible(), false);
   for (const [i, style] of styles.entries()) {
     await p.locator('.style-link').nth(i).click();
     await p.waitForLoadState('domcontentloaded');

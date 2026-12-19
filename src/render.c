@@ -41,7 +41,11 @@ static void compare_bar(FILE *out, Page page) {
         emit(" aria-label='%c · %s'%s>%c<span aria-hidden=true>%s</span></a>", 'A'+(int)s,
              styles[s].name, s == page.style ? " aria-current=page" : "", 'A'+(int)s, styles[s].name);
     }
-    html("<a href='/guide/' class=guide>Guide</a></div></details></nav>");
+    html("<a href='/guide/' class=guide>Guide</a>");
+    if (page.meal.dish == Menu) {
+        html("<button type=button class=save-app popovertarget=install aria-haspopup=dialog>Install</button>");
+    }
+    html("</div></details></nav>");
 }
 static void start(FILE *out, Page p) {
     const Design *s = &styles[p.style];
@@ -222,15 +226,20 @@ static void recipe(FILE *out, Page p) {
     html("</ol></section></div></main>");
 }
 static void footer(FILE *out, Page page) {
-    html("<footer>");
     if (page.meal.dish == Menu) {
-        html("<details class=install><summary><svg viewBox='0 0 24 24' aria-hidden=true>"
-             "<path d='M8 9H4v12h16V9h-4M12 15V2m-5 5 5-5 5 5'/></svg>Add to Home Screen</summary>");
-        emit("<p>To save <b>%s</b> on iPhone or iPad, open <b>Share</b> in Safari. Look under the page menu or ••• if needed.</p>"
-             "<p>Tap <b>View More</b> if shown. Choose <b>Add to Home Screen</b>, turn on <b>Open as Web App</b> and tap <b>Add</b>.</p></details>",
-             styles[page.style].name);
+        const Design *s = &styles[page.style];
+        emit("<div id=install popover role=dialog aria-labelledby=save-title>"
+             "<img width=72 height=72 alt='' src='/icons/%s-180.png' loading=lazy>"
+             "<h2 id=save-title>Save %s</h2>",s->css,s->name);
+        html("<p>On iPhone or iPad, open this menu in Safari.</p><ol>"
+             "<li>Tap <b>Share</b> <svg viewBox='0 0 24 24' aria-hidden=true>"
+             "<path d='M8 9H4v12h16V9h-4M12 15V2m-5 5 5-5 5 5'/></svg>. Look under <b>•••</b> or the page menu if needed.</li>"
+             "<li>Tap <b>View More</b> if shown, then <b>Add to Home Screen</b>.</li>"
+             "<li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>"
+             "</ol><button type=button popovertarget=install popovertargetaction=hide>Got it</button></div>");
     }
-    html("<a href='/guide/#nutrition'>How we estimate nutrition</a>");
+    html("<footer><a href='/guide/#nutrition'>How we estimate nutrition</a>"
+         "<a href='/guide/' class=guide-link>Guide</a>");
     html("</footer><div id=dock hidden><div id=clocks></div><div id=notice></div></div>"
          "<div id=updates class=sr role=status></div></body></html>\n");
 }
